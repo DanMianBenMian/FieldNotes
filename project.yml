@@ -2,7 +2,7 @@ name: FieldNotes
 options:
   bundleIdPrefix: com.danmianbenmian
   deploymentTarget:
-    iOS: "15.0"
+    iOS: "16.0"
 targets:
   FieldNotes:
     type: application
@@ -20,4 +20,4 @@ targets:
         GENERATE_INFOPLIST_FILE: "NO"
         SWIFT_VERSION: "5.0"
         TARGETED_DEVICE_FAMILY: "1,2"
-        IPHONEOS_DEPLOYMENT_TARGET: "15.0"
+        IPHONEOS_DEPLOYMENT_TARGET: "16.0"
