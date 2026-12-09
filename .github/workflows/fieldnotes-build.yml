@@ -1,0 +1,45 @@
+name: fieldnotes-build
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install xcodegen
+        run: brew install xcodegen
+      - name: Generate Xcode project
+        run: xcodegen generate
+      - name: Build (unsigned)
+        run: |
+          set -eo pipefail
+          xcodebuild -project FieldNotes.xcodeproj \
+            -scheme FieldNotes \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath "$PWD/build" \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+      - name: Locate built app
+        id: locate
+        run: |
+          APP=$(find "$PWD/build" -name "FieldNotes.app" -type d | head -1)
+          if [ -z "$APP" ]; then echo "ERROR: FieldNotes.app not found"; exit 1; fi
+          echo "app_path=$APP" >> "$GITHUB_OUTPUT"
+      - name: Ad-hoc sign + package IPA
+        run: |
+          APP="${{ steps.locate.outputs.app_path }}"
+          cp FieldNotes.entitlements "$APP/FieldNotes.entitlements"
+          codesign --force --deep --sign - \
+            --entitlements FieldNotes.entitlements "$APP"
+          rm -rf Payload
+          mkdir -p Payload
+          cp -r "$APP" Payload/FieldNotes.app
+          zip -r FieldNotes.ipa Payload
+          ls -la FieldNotes.ipa
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: FieldNotes.ipa
+          path: FieldNotes.ipa
