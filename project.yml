@@ -14,7 +14,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.danmianbenmian.FieldNotes
-        PRODUCT_NAME: 研究手册
+        PRODUCT_NAME: FieldNotes
         INFOPLIST_FILE: Info.plist
         CODE_SIGNING_ALLOWED: "NO"
         GENERATE_INFOPLIST_FILE: "NO"
