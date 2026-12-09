@@ -1,0 +1,23 @@
+name: FieldNotes
+options:
+  bundleIdPrefix: com.danmianbenmian
+  deploymentTarget:
+    iOS: "15.0"
+targets:
+  FieldNotes:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources/FieldNotes
+    entitlements:
+      path: FieldNotes.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.danmianbenmian.FieldNotes
+        PRODUCT_NAME: 研究手册
+        INFOPLIST_FILE: Info.plist
+        CODE_SIGNING_ALLOWED: "NO"
+        GENERATE_INFOPLIST_FILE: "NO"
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        IPHONEOS_DEPLOYMENT_TARGET: "15.0"
